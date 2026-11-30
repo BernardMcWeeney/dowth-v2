@@ -1,0 +1,33 @@
+---
+import { sanitizeHref } from 'emdash';
+import type { BlockComponentProps } from 'emdash/ui';
+import type { PageContentBlock } from '../../../emdash-env';
+
+type Props = BlockComponentProps<Extract<PageContentBlock, { _type: 'dowth_timeline' }>>;
+const { headline, intro, events, cta_label, cta_url, anchor_id } = Astro.props.value;
+---
+
+<section class="section container" id={anchor_id || undefined}>
+  <div class="timeline">
+    <div>
+      <h2 class="section-headline">{headline}</h2>
+      {intro && <p class="lead">{intro}</p>}
+      {cta_label && cta_url && <a class="text-link" href={sanitizeHref(cta_url)}>{cta_label} <span aria-hidden="true">→</span></a>}
+    </div>
+    <ol>
+      {events?.map(({ date, title, body }) => <li><p class="eyebrow">{date}</p><h3>{title}</h3>{body && <p>{body}</p>}</li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 7vw, 7rem); }
+  .timeline ol { padding-left: 1.6rem; margin: 0; border-left: 1px solid var(--color-border-strong); list-style: none; }
+  .timeline li { position: relative; padding-bottom: 1.6rem; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ''; position: absolute; width: .6rem; height: .6rem; left: -1.93rem; top: .28rem; border-radius: 50%; background: var(--color-accent); outline: 5px solid var(--color-bg); }
+  .timeline li h3 { margin-block: .25rem; font: 400 2.1rem/1.1 var(--font-display, Georgia, serif); }
+  .timeline li p:not(.eyebrow) { color: var(--color-text-secondary); max-width: 52ch; }
+  .timeline .text-link { margin-top: 1rem; }
+  @media (max-width: 700px) { .timeline { grid-template-columns: 1fr; } }
+</style>

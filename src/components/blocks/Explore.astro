@@ -1,0 +1,46 @@
+---
+import { sanitizeHref } from 'emdash';
+import { Image, type BlockComponentProps } from 'emdash/ui';
+import type { PageContentBlock } from '../../../emdash-env';
+
+type Props = BlockComponentProps<Extract<PageContentBlock, { _type: 'dowth_explore' }>>;
+const { headline, eyebrow, cards, anchor_id } = Astro.props.value;
+---
+
+<section class="explore" id={anchor_id || undefined}>
+  <div class="container">
+    <div class="section-header">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 class="section-headline">{headline}</h2>
+    </div>
+    <div class="explore-grid">
+      {cards?.map(({ title, body, image, url }) => (
+        <article class="explore-card">
+          <a href={sanitizeHref(url)} class="explore-card__link">
+            {image && <div class="explore-card__image"><Image image={image} sizes="(max-width: 700px) 90vw, 33vw" /></div>}
+            <div class="explore-card__content">
+              <h3>{title}</h3>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </a>
+          {body && <p>{body}</p>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .explore { background: var(--color-sunken); padding-block: var(--section-space); }
+  .explore-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3.1vw, 2.5rem); }
+  .explore-card__link { display: block; text-decoration: none; }
+  .explore-card__image { background: #dcd4c4; aspect-ratio: 1.5; overflow: hidden; border-radius: var(--radius); }
+  .explore-card__image :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .explore-card__link:hover :global(img) { transform: scale(1.04); }
+  .explore-card__content { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: .95rem; }
+  .explore-card h3 { font: 400 clamp(1.9rem, 3vw, 2.7rem)/1 var(--font-display, Georgia, serif); }
+  .explore-card__link:hover h3 { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+  .explore-card__content span { color: var(--color-accent); }
+  .explore-card p { margin-top: .45rem; color: var(--color-text-secondary); font-size: .9rem; max-width: 36ch; }
+  @media (max-width: 700px) { .explore-grid { grid-template-columns: 1fr; gap: 2.2rem; } }
+</style>

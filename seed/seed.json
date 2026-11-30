@@ -1,0 +1,2247 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Dowth",
+    "description": "An independent guide to Dowth passage tomb and the Brú na Bóinne landscape",
+    "author": "Dowth.ie"
+  },
+  "settings": {
+    "title": "Dowth",
+    "tagline": "An independent guide to the Neolithic passage tomb in the bend of the Boyne.",
+    "timezone": "Europe/Dublin",
+    "seo": {
+      "titleSeparator": "–"
+    }
+  },
+  "blockTypes": [
+    {
+      "slug": "marketing_hero",
+      "label": "Hero",
+      "description": "A prominent page introduction with optional calls to action and media",
+      "icon": "sparkle",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "subheadline",
+              "label": "Subheadline",
+              "type": "text"
+            },
+            {
+              "slug": "primary_cta_label",
+              "label": "Primary button text",
+              "type": "string"
+            },
+            {
+              "slug": "primary_cta_url",
+              "label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+              }
+            },
+            {
+              "slug": "secondary_cta_label",
+              "label": "Secondary button text",
+              "type": "string"
+            },
+            {
+              "slug": "secondary_cta_url",
+              "label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+              }
+            },
+            {
+              "slug": "image",
+              "label": "Image",
+              "type": "image"
+            },
+            {
+              "slug": "image_caption",
+              "label": "Image caption (shown on the photo)",
+              "type": "string"
+            },
+            {
+              "slug": "eyebrow",
+              "label": "Announcement (shown above the headline)",
+              "type": "string"
+            },
+            {
+              "slug": "eyebrow_url",
+              "label": "Announcement link (starts with /, https://, mailto:, tel: or #)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+              }
+            },
+            {
+              "slug": "centered",
+              "label": "Center the layout",
+              "type": "boolean",
+              "defaultValue": false
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (lowercase, for links like /#pricing)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_faq",
+      "label": "FAQ",
+      "description": "A list of frequently asked questions",
+      "icon": "question",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string"
+            },
+            {
+              "slug": "subheadline",
+              "label": "Subheadline",
+              "type": "text"
+            },
+            {
+              "slug": "items",
+              "label": "Questions",
+              "type": "repeater",
+              "required": true,
+              "validation": {
+                "minItems": 1,
+                "maxItems": 12,
+                "subFields": [
+                  {
+                    "slug": "question",
+                    "label": "Question",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "answer",
+                    "label": "Answer (leave a blank line between paragraphs)",
+                    "type": "text",
+                    "required": true
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (lowercase, for links like /#pricing)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_split",
+      "label": "Text and image",
+      "description": "A headline, copy and checklist beside a photo",
+      "icon": "square-half",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "eyebrow",
+              "label": "Label above headline",
+              "type": "string"
+            },
+            {
+              "slug": "body",
+              "label": "Body (leave a blank line between paragraphs)",
+              "type": "text"
+            },
+            {
+              "slug": "points",
+              "label": "Checklist (one item per line)",
+              "type": "text"
+            },
+            {
+              "slug": "cta_label",
+              "label": "Link text",
+              "type": "string"
+            },
+            {
+              "slug": "cta_url",
+              "label": "Link (starts with /, https://, mailto:, tel: or #)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+              }
+            },
+            {
+              "slug": "image",
+              "label": "Image",
+              "type": "image"
+            },
+            {
+              "slug": "image_caption",
+              "label": "Image caption (shown on the photo)",
+              "type": "string"
+            },
+            {
+              "slug": "image_first",
+              "label": "Show the image first",
+              "type": "boolean",
+              "defaultValue": false
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (lowercase, for links like /#pricing)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_stats",
+      "label": "Stats",
+      "description": "Headline numbers on a dark panel",
+      "icon": "chart-bar",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string"
+            },
+            {
+              "slug": "subheadline",
+              "label": "Second sentence (shown muted after the headline)",
+              "type": "text"
+            },
+            {
+              "slug": "stats",
+              "label": "Stats",
+              "type": "repeater",
+              "required": true,
+              "validation": {
+                "minItems": 1,
+                "maxItems": 6,
+                "subFields": [
+                  {
+                    "slug": "value",
+                    "label": "Value",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "label",
+                    "label": "Label",
+                    "type": "string",
+                    "required": true
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (lowercase, for links like /#pricing)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_cta",
+      "label": "Call to action",
+      "description": "A closing call to action over a photo or dark panel",
+      "icon": "cursor-click",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "body",
+              "label": "Body (leave a blank line between paragraphs)",
+              "type": "text"
+            },
+            {
+              "slug": "primary_cta_label",
+              "label": "Primary button text",
+              "type": "string"
+            },
+            {
+              "slug": "primary_cta_url",
+              "label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+              }
+            },
+            {
+              "slug": "secondary_cta_label",
+              "label": "Secondary button text",
+              "type": "string"
+            },
+            {
+              "slug": "secondary_cta_url",
+              "label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+              }
+            },
+            {
+              "slug": "image",
+              "label": "Background image",
+              "type": "image"
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (lowercase, for links like /#pricing)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_contact",
+      "label": "Contact options",
+      "description": "Cards that point readers to the right email address, phone number or page",
+      "icon": "address-book",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string"
+            },
+            {
+              "slug": "eyebrow",
+              "label": "Label above headline",
+              "type": "string"
+            },
+            {
+              "slug": "subheadline",
+              "label": "Subheadline",
+              "type": "text"
+            },
+            {
+              "slug": "options",
+              "label": "Contact options",
+              "type": "repeater",
+              "required": true,
+              "validation": {
+                "minItems": 1,
+                "maxItems": 6,
+                "subFields": [
+                  {
+                    "slug": "icon",
+                    "label": "Icon",
+                    "type": "select",
+                    "required": true,
+                    "options": [
+                      "email",
+                      "support",
+                      "sales",
+                      "phone",
+                      "chat",
+                      "location"
+                    ]
+                  },
+                  {
+                    "slug": "title",
+                    "label": "Title",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "description",
+                    "label": "Description (leave a blank line between paragraphs)",
+                    "type": "text"
+                  },
+                  {
+                    "slug": "link_label",
+                    "label": "Link text",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "link_url",
+                    "label": "Link (starts with /, https://, mailto:, tel: or #)",
+                    "type": "url",
+                    "required": true
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (lowercase, for links like /#pricing)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing_text",
+      "label": "Text",
+      "description": "Long-form text with headings, lists and links, for pages like About or Privacy",
+      "icon": "article",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string"
+            },
+            {
+              "slug": "body",
+              "label": "Body",
+              "type": "portableText",
+              "required": true
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (lowercase, for links like /#pricing)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dowth_explore",
+      "label": "Explore cards",
+      "description": "Photo links to related pages",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "eyebrow",
+              "label": "Kicker",
+              "type": "string"
+            },
+            {
+              "slug": "cards",
+              "label": "Cards",
+              "type": "repeater",
+              "required": true,
+              "validation": {
+                "minItems": 1,
+                "maxItems": 6,
+                "subFields": [
+                  {
+                    "slug": "title",
+                    "label": "Title",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "body",
+                    "label": "Description",
+                    "type": "text"
+                  },
+                  {
+                    "slug": "image",
+                    "label": "Image",
+                    "type": "image"
+                  },
+                  {
+                    "slug": "url",
+                    "label": "Link",
+                    "type": "url",
+                    "required": true
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section link ID",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dowth_timeline",
+      "label": "Timeline",
+      "description": "An ordered list of dates and events",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "intro",
+              "label": "Introduction",
+              "type": "text"
+            },
+            {
+              "slug": "events",
+              "label": "Events",
+              "type": "repeater",
+              "required": true,
+              "validation": {
+                "minItems": 1,
+                "maxItems": 12,
+                "subFields": [
+                  {
+                    "slug": "date",
+                    "label": "Date or period",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "title",
+                    "label": "Title",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "body",
+                    "label": "Description",
+                    "type": "text"
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "cta_label",
+              "label": "Link label",
+              "type": "string"
+            },
+            {
+              "slug": "cta_url",
+              "label": "Link",
+              "type": "url"
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section link ID",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dowth_gallery",
+      "label": "Photo gallery",
+      "description": "Images with captions and attribution",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string"
+            },
+            {
+              "slug": "images",
+              "label": "Images",
+              "type": "repeater",
+              "required": true,
+              "validation": {
+                "minItems": 1,
+                "maxItems": 18,
+                "subFields": [
+                  {
+                    "slug": "image",
+                    "label": "Image",
+                    "type": "image",
+                    "required": true
+                  },
+                  {
+                    "slug": "caption",
+                    "label": "Caption",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "credit",
+                    "label": "Credit and licence",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "credit_url",
+                    "label": "Photo source",
+                    "type": "url"
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section link ID",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dowth_enquiry",
+      "label": "Enquiry form",
+      "description": "Send an enquiry to Dowth.ie",
+      "category": "Dowth",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "intro",
+              "label": "Introduction",
+              "type": "text"
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section link ID",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "homepage",
+      "label": "Homepage",
+      "labelSingular": "Homepage",
+      "urlPattern": "/",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": [
+              "marketing_hero",
+              "marketing_faq",
+              "marketing_split",
+              "marketing_stats",
+              "marketing_cta",
+              "marketing_contact",
+              "marketing_text",
+              "dowth_explore",
+              "dowth_timeline",
+              "dowth_gallery",
+              "dowth_enquiry"
+            ],
+            "maxItems": 20
+          }
+        },
+        {
+          "slug": "search_title",
+          "label": "Default search title",
+          "type": "string"
+        },
+        {
+          "slug": "search_description",
+          "label": "Default search description",
+          "type": "text"
+        }
+      ],
+      "description": "The Dowth.ie homepage. Edit the existing entry.",
+      "admin": {
+        "quickCreate": false
+      }
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "urlPattern": "/{slug}/",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": [
+              "marketing_hero",
+              "marketing_faq",
+              "marketing_split",
+              "marketing_stats",
+              "marketing_cta",
+              "marketing_contact",
+              "marketing_text",
+              "dowth_explore",
+              "dowth_timeline",
+              "dowth_gallery",
+              "dowth_enquiry"
+            ],
+            "maxItems": 20
+          }
+        },
+        {
+          "slug": "search_title",
+          "label": "Default search title",
+          "type": "string"
+        },
+        {
+          "slug": "search_description",
+          "label": "Default search description",
+          "type": "text"
+        }
+      ],
+      "description": "Public editorial pages for Dowth.ie"
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Main navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "type": "custom",
+          "label": "History",
+          "url": "/history/"
+        },
+        {
+          "type": "custom",
+          "label": "Landscape",
+          "url": "/landscape/"
+        },
+        {
+          "type": "custom",
+          "label": "Gallery",
+          "url": "/gallery/"
+        },
+        {
+          "type": "custom",
+          "label": "Visit",
+          "url": "/visit/",
+          "cssClasses": "visit"
+        },
+        {
+          "type": "custom",
+          "label": "About",
+          "url": "/about/"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "homepage": [
+      {
+        "id": "home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Dowth",
+          "search_title": "Dowth Passage Tomb | Brú na Bóinne, Ireland",
+          "search_description": "Explore Dowth, the 5,000-year-old Neolithic passage tomb in Ireland’s Brú na Bóinne World Heritage Site. Read its history and plan an exterior visit.",
+          "content": [
+            {
+              "_type": "marketing_hero",
+              "_version": 1,
+              "_key": "hero",
+              "headline": "Dowth",
+              "subheadline": "A Neolithic passage tomb shaped by the last light of winter.",
+              "eyebrow": "Brú na Bóinne · County Meath",
+              "image": {
+                "src": "/images/dowth-from-above.webp",
+                "alt": "Aerial view of the Dowth passage tomb mound and its surrounding hedgerows",
+                "width": 1920,
+                "height": 1080,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "Dowth from above · Raemond Carolan",
+              "primary_cta_label": "Explore the story",
+              "primary_cta_url": "/history/",
+              "secondary_cta_label": "Plan a visit",
+              "secondary_cta_url": "/visit/"
+            },
+            {
+              "_type": "marketing_stats",
+              "_version": 1,
+              "_key": "facts",
+              "stats": [
+                {
+                  "value": "c. 3200 BCE",
+                  "label": "Neolithic origins"
+                },
+                {
+                  "value": "Winter solstice",
+                  "label": "Sunset alignment"
+                },
+                {
+                  "value": "UNESCO",
+                  "label": "World Heritage Site"
+                }
+              ],
+              "anchor_id": "facts"
+            },
+            {
+              "_type": "marketing_split",
+              "_version": 1,
+              "_key": "introduction",
+              "headline": "A place of ancient darkness and winter light",
+              "body": "There is a low, green mound on the eastern edge of the Boyne bend. Beneath it lie two stone passages built more than five thousand years ago. Around the winter solstice, light from the setting sun reaches into the southern chamber.\n\nDowth, or Dubhadh in Irish, shares this landscape with Newgrange and Knowth. Together they are the three great passage tombs of Brú na Bóinne.",
+              "anchor_id": "introduction",
+              "eyebrow": "The passage tomb",
+              "image": {
+                "src": "/images/dowth-mound.webp",
+                "alt": "Dowth’s grass-covered mound seen from the neighbouring field",
+                "width": 1200,
+                "height": 900,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "Dowth mound · Malcolm Manners",
+              "image_first": false,
+              "cta_label": "Read the history",
+              "cta_url": "/history/"
+            },
+            {
+              "_type": "dowth_explore",
+              "_version": 1,
+              "_key": "explore",
+              "headline": "Explore Dowth",
+              "anchor_id": "gallery-preview",
+              "cards": [
+                {
+                  "title": "History",
+                  "body": "Follow the monument from its construction to its rediscovery.",
+                  "image": {
+                    "src": "/images/dowth-passage.webp",
+                    "alt": "The stone-lined opening of a passage at Dowth",
+                    "width": 1000,
+                    "height": 750,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "url": "/history/"
+                },
+                {
+                  "title": "Landscape",
+                  "body": "Trace the river bend and the country around the mound.",
+                  "image": {
+                    "src": "/images/river-boyne.webp",
+                    "alt": "The River Boyne flowing between wooded banks near Dowth",
+                    "width": 960,
+                    "height": 638,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "url": "/landscape/"
+                },
+                {
+                  "title": "Gallery",
+                  "body": "See the earthworks, stone and surrounding fields.",
+                  "image": {
+                    "src": "/images/dowth-from-above.webp",
+                    "alt": "Aerial view of the Dowth passage tomb mound and its surrounding hedgerows",
+                    "width": 1920,
+                    "height": 1080,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "url": "/gallery/"
+                }
+              ]
+            },
+            {
+              "_type": "dowth_timeline",
+              "_version": 1,
+              "_key": "history-preview",
+              "headline": "Through the ages",
+              "intro": "A few of the moments that shaped the monument we see today.",
+              "events": [
+                {
+                  "date": "c. 3200 BCE",
+                  "title": "The passage tomb is built",
+                  "body": "Neolithic communities build a great circular mound over two stone passages. The setting sun around the winter solstice reaches the southern chamber."
+                },
+                {
+                  "date": "1847–1848",
+                  "title": "Victorian excavation",
+                  "body": "An excavation by the Royal Irish Academy damages the top of the mound. The hollow is still visible from above."
+                },
+                {
+                  "date": "1993",
+                  "title": "World Heritage inscription",
+                  "body": "UNESCO inscribes Brú na Bóinne on the World Heritage List, recognising its exceptional archaeology and megalithic art."
+                }
+              ],
+              "anchor_id": "history-preview",
+              "cta_label": "View the full timeline",
+              "cta_url": "/history/#timeline"
+            },
+            {
+              "_type": "marketing_split",
+              "_version": 1,
+              "_key": "landscape",
+              "headline": "In the bend of the Boyne",
+              "body": "The river wraps around fertile fields and low ridges. From its eastern edge, Dowth looks across a working landscape that remains home to farms, villages and many traces of the Neolithic.",
+              "anchor_id": "landscape",
+              "image": {
+                "src": "/images/boyne-pasture.webp",
+                "alt": "Green pastures and hedgerows above the River Boyne",
+                "width": 960,
+                "height": 638,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "Boyne pasture · N Chadwick",
+              "image_first": true,
+              "cta_label": "Explore the landscape",
+              "cta_url": "/landscape/"
+            },
+            {
+              "_type": "marketing_cta",
+              "_version": 1,
+              "_key": "visit-callout",
+              "headline": "Visit with respect",
+              "body": "The exterior of Dowth can be viewed. The passages are closed to the public. Use designated access and give the monument and nearby farmland room.",
+              "anchor_id": "visit-callout",
+              "primary_cta_label": "Read the visitor guide",
+              "primary_cta_url": "/visit/",
+              "secondary_cta_label": "About this site",
+              "secondary_cta_url": "/about/"
+            }
+          ]
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "history",
+        "slug": "history",
+        "status": "published",
+        "data": {
+          "title": "History",
+          "search_title": "The History of Dowth Passage Tomb",
+          "search_description": "Discover how Dowth was built, what its winter solstice alignment reveals, and how excavations and conservation shaped this Neolithic monument.",
+          "content": [
+            {
+              "_type": "marketing_hero",
+              "_version": 1,
+              "_key": "hero",
+              "headline": "The story of Dowth",
+              "subheadline": "Five thousand years of stone, sunlight and stories in the bend of the Boyne.",
+              "eyebrow": "History",
+              "image": {
+                "src": "/images/dowth-from-above.webp",
+                "alt": "Aerial view of the Dowth passage tomb mound and its surrounding hedgerows",
+                "width": 1920,
+                "height": 1080,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "Dowth from above · Raemond Carolan",
+              "primary_cta_label": "View the timeline",
+              "primary_cta_url": "#timeline"
+            },
+            {
+              "_type": "marketing_split",
+              "_version": 1,
+              "_key": "what-is-dowth",
+              "headline": "What is Dowth?",
+              "body": "Dowth is a Neolithic passage tomb in County Meath. Its earthen mound, roughly 85 metres across, covers two stone passages and chambers. A kerb of large stones marks the outer edge. Some of the exposed stones carry circular and other carved designs.",
+              "anchor_id": "what-is-dowth",
+              "image": {
+                "src": "/images/dowth-passage.webp",
+                "alt": "The stone-lined opening of a passage at Dowth",
+                "width": 1000,
+                "height": 750,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "Passage entrance · Malcolm Manners",
+              "image_first": false
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "bru-na-boinne",
+              "headline": "Brú na Bóinne",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "bru-na-boinne-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "bru-na-boinne-0-span",
+                      "text": "Dowth stands near Newgrange and Knowth within a much wider group of monuments on the River Boyne. The three large mounds and the smaller sites around them preserve evidence of the people who settled and worked here during the Neolithic.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "bru-na-boinne-1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "bru-na-boinne-1-span",
+                      "text": "Brú na Bóinne on the UNESCO World Heritage List",
+                      "marks": [
+                        "bru-na-boinne-1-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "bru-na-boinne-1-link",
+                      "href": "https://whc.unesco.org/en/list/659/"
+                    }
+                  ]
+                }
+              ],
+              "anchor_id": "bru-na-boinne"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "passage-tomb-tradition",
+              "headline": "The passage tomb tradition",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "passage-tomb-tradition-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "passage-tomb-tradition-0-span",
+                      "text": "A passage tomb has a stone-lined passage leading into a chamber, usually beneath a mound. Archaeologists have found evidence of burial, ceremony and repeated use at passage tombs across Ireland. The stones and chambers at Dowth are part of that tradition.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "passage-tomb-tradition"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "note",
+              "headline": "Interpreting the winter light",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "note-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "note-0-span",
+                      "text": "Around the winter solstice, sunset can illuminate part of the southern chamber at Dowth. This contrasts with the rising sun at Newgrange. The alignment can be observed and measured. What that light meant to the builders remains open to interpretation.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "note"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "later-history",
+              "headline": "Later history and folklore",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "later-history-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "later-history-0-span",
+                      "text": "The Irish name Dubhadh is associated with darkness or darkening. A medieval tale connects it to a tower built by the men of Ireland and an enchantment that darkened the land. A souterrain linking into the northern passage also points to activity at the mound long after the Neolithic.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "later-history"
+            },
+            {
+              "_type": "dowth_timeline",
+              "_version": 1,
+              "_key": "timeline",
+              "headline": "Dowth through the ages",
+              "intro": "From the Neolithic mound to the recognised World Heritage landscape.",
+              "events": [
+                {
+                  "date": "c. 3200 BCE",
+                  "title": "The passage tomb is built",
+                  "body": "Neolithic communities build a great circular mound over two stone passages. The setting sun around the winter solstice reaches the southern chamber."
+                },
+                {
+                  "date": "c. 3200–2500 BCE",
+                  "title": "The bend of the Boyne",
+                  "body": "Newgrange, Knowth and Dowth form part of a wider landscape of passage tombs and ceremonial monuments in the river bend."
+                },
+                {
+                  "date": "Early medieval period",
+                  "title": "A passage beneath the mound",
+                  "body": "A souterrain, an underground passage built long after the Neolithic tomb, connects with the northern passage at Dowth."
+                },
+                {
+                  "date": "1847–1848",
+                  "title": "Victorian excavation",
+                  "body": "An excavation by the Royal Irish Academy damages the top of the mound. The hollow is still visible from above."
+                },
+                {
+                  "date": "1993",
+                  "title": "World Heritage inscription",
+                  "body": "UNESCO inscribes Brú na Bóinne on the World Heritage List, recognising its exceptional archaeology and megalithic art."
+                },
+                {
+                  "date": "2018",
+                  "title": "A nearby discovery",
+                  "body": "Archaeologists uncover a separate passage tomb at Dowth Hall with further examples of Neolithic carvings."
+                }
+              ],
+              "anchor_id": "timeline"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "further-reading",
+              "headline": "Further reading",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "further-reading-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "further-reading-0-span",
+                      "text": "World Heritage Ireland · Brú na Bóinne",
+                      "marks": [
+                        "further-reading-0-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "further-reading-0-link",
+                      "href": "https://www.worldheritageireland.ie/bru-na-boinne/"
+                    }
+                  ]
+                },
+                {
+                  "_type": "block",
+                  "_key": "further-reading-1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "further-reading-1-span",
+                      "text": "National Monuments Service",
+                      "marks": [
+                        "further-reading-1-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "further-reading-1-link",
+                      "href": "https://www.archaeology.ie/"
+                    }
+                  ]
+                },
+                {
+                  "_type": "block",
+                  "_key": "further-reading-2",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "further-reading-2-span",
+                      "text": "UNESCO · Brú na Bóinne",
+                      "marks": [
+                        "further-reading-2-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "further-reading-2-link",
+                      "href": "https://whc.unesco.org/en/list/659/"
+                    }
+                  ]
+                }
+              ],
+              "anchor_id": "further-reading"
+            }
+          ]
+        }
+      },
+      {
+        "id": "landscape",
+        "slug": "landscape",
+        "status": "published",
+        "data": {
+          "title": "Landscape",
+          "search_title": "The Boyne Valley Landscape around Dowth",
+          "search_description": "Explore the River Boyne, fields and prehistoric monuments that surround Dowth in the Brú na Bóinne World Heritage landscape in County Meath.",
+          "content": [
+            {
+              "_type": "marketing_hero",
+              "_version": 1,
+              "_key": "hero",
+              "headline": "The sacred landscape",
+              "subheadline": "The River Boyne curves around one of Ireland’s richest archaeological landscapes.",
+              "eyebrow": "Landscape",
+              "image": {
+                "src": "/images/river-boyne.webp",
+                "alt": "The River Boyne flowing between wooded banks near Dowth",
+                "width": 960,
+                "height": 638,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "River Boyne · N Chadwick",
+              "primary_cta_label": "Find Dowth",
+              "primary_cta_url": "#map"
+            },
+            {
+              "_type": "marketing_split",
+              "_version": 1,
+              "_key": "intro",
+              "headline": "A landscape shaped by the river",
+              "body": "Brú na Bóinne occupies a broad bend in the lower River Boyne. The river and its floodplain meet slopes, hedges and fields that frame the three great tombs. Dowth stands at the eastern edge of this landscape.",
+              "anchor_id": "intro",
+              "image": {
+                "src": "/images/boyne-pasture.webp",
+                "alt": "Green pastures and hedgerows above the River Boyne",
+                "width": 960,
+                "height": 638,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "Pasture above the Boyne · N Chadwick",
+              "image_first": false
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "views",
+              "headline": "The valley through the seasons",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "views-0",
+                  "style": "h3",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "views-0-span",
+                      "text": "Winter light",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "views-1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "views-1-span",
+                      "text": "In winter the sun sits low over the valley. Long shadows bring the shape of the mound and the folds in the ground into sharper view.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "views-2",
+                  "style": "h3",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "views-2-span",
+                      "text": "Spring and summer",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "views-3",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "views-3-span",
+                      "text": "Growth returns to the hedgerows in spring. Long summer evenings give views across the valley as the light travels along the river.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "views-4",
+                  "style": "h3",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "views-4-span",
+                      "text": "Autumn",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "views-5",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "views-5-span",
+                      "text": "Woodland colours and mist above the river change the view from day to day.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "views"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "river",
+              "headline": "The bend of the Boyne",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "river-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "river-0-span",
+                      "text": "The Boyne defines the south side of the World Heritage property. The river lies close to several smaller monuments, while the great tombs rise above the fields.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "river"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "scale",
+              "headline": "A sense of scale",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "scale-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "scale-0-span",
+                      "text": "Dowth, Knowth and Newgrange are the largest passage tombs here, among a much wider set of recorded archaeological sites. The aerial view makes Dowth’s kerb and the dip left by nineteenth-century excavation easier to see.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "scale"
+            },
+            {
+              "_type": "marketing_split",
+              "_version": 1,
+              "_key": "map",
+              "headline": "Find Dowth in the valley",
+              "body": "The passage tomb lies on the north side of the River Boyne in County Meath, west of Drogheda. Use the map to see it in relation to the visitor centre, Newgrange and Knowth.",
+              "anchor_id": "map",
+              "image": {
+                "src": "/images/dowth-from-above.webp",
+                "alt": "Aerial view of the Dowth passage tomb mound and its surrounding hedgerows",
+                "width": 1920,
+                "height": 1080,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "Dowth from above · Raemond Carolan",
+              "image_first": true,
+              "cta_label": "Open the map",
+              "cta_url": "https://www.openstreetmap.org/?mlat=53.70292&mlon=-6.44917#map=17/53.70292/-6.44917"
+            },
+            {
+              "_type": "marketing_cta",
+              "_version": 1,
+              "_key": "visiting-note",
+              "headline": "A living landscape",
+              "body": "The land around the monuments includes working farms and private property. Follow access signs and leave gates and field boundaries as you find them.",
+              "anchor_id": "visiting-note",
+              "primary_cta_label": "Plan your visit",
+              "primary_cta_url": "/visit/"
+            }
+          ]
+        }
+      },
+      {
+        "id": "gallery",
+        "slug": "gallery",
+        "status": "published",
+        "data": {
+          "title": "Gallery",
+          "search_title": "Dowth and the Boyne Valley Photo Gallery",
+          "search_description": "See photographs of Dowth passage tomb, its stone passages and grassy mound, and the River Boyne landscape in County Meath.",
+          "content": [
+            {
+              "_type": "marketing_hero",
+              "_version": 1,
+              "_key": "hero",
+              "headline": "Dowth in photographs",
+              "subheadline": "The mound, the stones and the landscape around them.",
+              "eyebrow": "Gallery"
+            },
+            {
+              "_type": "dowth_gallery",
+              "_version": 1,
+              "_key": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "src": "/images/dowth-from-above.webp",
+                    "alt": "Aerial view of the Dowth passage tomb mound and its surrounding hedgerows",
+                    "width": 1920,
+                    "height": 1080,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "caption": "Dowth from above",
+                  "credit": "Raemond Carolan · CC BY-SA 4.0",
+                  "credit_url": "https://commons.wikimedia.org/wiki/File:Dowth_Passage_Tomb.1.JPG"
+                },
+                {
+                  "image": {
+                    "src": "/images/dowth-mound.webp",
+                    "alt": "Dowth’s grass-covered mound seen from the neighbouring field",
+                    "width": 1200,
+                    "height": 900,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "caption": "The mound at ground level",
+                  "credit": "Malcolm Manners · CC BY 2.0",
+                  "credit_url": "https://commons.wikimedia.org/wiki/File:Dowth_-_38832391894.jpg"
+                },
+                {
+                  "image": {
+                    "src": "/images/dowth-passage.webp",
+                    "alt": "The stone-lined opening of a passage at Dowth",
+                    "width": 1000,
+                    "height": 750,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "caption": "Weathered stone at the passage entrance",
+                  "credit": "Malcolm Manners · CC BY 2.0",
+                  "credit_url": "https://commons.wikimedia.org/wiki/File:Dowth_-_27765094409.jpg"
+                },
+                {
+                  "image": {
+                    "src": "/images/river-boyne.webp",
+                    "alt": "The River Boyne flowing between wooded banks near Dowth",
+                    "width": 960,
+                    "height": 638,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "caption": "The River Boyne near Dowth",
+                  "credit": "N Chadwick · CC BY-SA 2.0",
+                  "credit_url": "https://commons.wikimedia.org/wiki/File:River_Boyne_-_geograph.org.uk_-_5929078.jpg"
+                },
+                {
+                  "image": {
+                    "src": "/images/boyne-pasture.webp",
+                    "alt": "Green pastures and hedgerows above the River Boyne",
+                    "width": 960,
+                    "height": 638,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "caption": "Pasture above the Boyne",
+                  "credit": "N Chadwick · CC BY-SA 2.0",
+                  "credit_url": "https://commons.wikimedia.org/wiki/File:Pasture_by_the_River_Boyne_-_geograph.org.uk_-_5929109.jpg"
+                },
+                {
+                  "image": {
+                    "src": "/images/netterville-manor.webp",
+                    "alt": "Netterville Manor and the stone tower at Dowth",
+                    "width": 960,
+                    "height": 653,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "caption": "Netterville Manor and tower, Dowth",
+                  "credit": "Martin Richard Phelan · CC BY-SA 2.0",
+                  "credit_url": "https://commons.wikimedia.org/wiki/File:Castle_of_darkness_-_Dowth,_County_Meath_-_geograph.org.uk_-_6508411.jpg"
+                },
+                {
+                  "image": {
+                    "src": "/images/dowth-engraving.webp",
+                    "alt": "Historical engraving of the Dowth mound viewed from the south",
+                    "width": 960,
+                    "height": 692,
+                    "provider": "external",
+                    "id": "",
+                    "mimeType": "image/webp"
+                  },
+                  "caption": "Dowth from the south in a nineteenth-century engraving",
+                  "credit": "William F. Wakeman · Public domain",
+                  "credit_url": "https://commons.wikimedia.org/wiki/File:Wakeman_Dowth_tumulus_from_South.png"
+                }
+              ],
+              "anchor_id": "gallery"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "credits",
+              "headline": "Image credits",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "credits-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "credits-0-span",
+                      "text": "Each image links to its original source and licence. Photographs and the engraving have been resized and converted for the web. Some layouts crop the image to fit.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "credits-1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "credits-1-span",
+                      "text": "Creative Commons Attribution 2.0",
+                      "marks": [
+                        "credits-1-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "credits-1-link",
+                      "href": "https://creativecommons.org/licenses/by/2.0/"
+                    }
+                  ]
+                },
+                {
+                  "_type": "block",
+                  "_key": "credits-2",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "credits-2-span",
+                      "text": "Creative Commons Attribution-ShareAlike 2.0",
+                      "marks": [
+                        "credits-2-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "credits-2-link",
+                      "href": "https://creativecommons.org/licenses/by-sa/2.0/"
+                    }
+                  ]
+                },
+                {
+                  "_type": "block",
+                  "_key": "credits-3",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "credits-3-span",
+                      "text": "Creative Commons Attribution-ShareAlike 4.0",
+                      "marks": [
+                        "credits-3-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "credits-3-link",
+                      "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+                    }
+                  ]
+                }
+              ],
+              "anchor_id": "credits"
+            },
+            {
+              "_type": "marketing_cta",
+              "_version": 1,
+              "_key": "contribute",
+              "headline": "Share a photograph",
+              "body": "If you have a photograph of Dowth or the Boyne Valley you would like to share, tell us where and when it was taken.",
+              "anchor_id": "contribute",
+              "primary_cta_label": "Get in touch",
+              "primary_cta_url": "/about/#contact"
+            }
+          ]
+        }
+      },
+      {
+        "id": "visit",
+        "slug": "visit",
+        "status": "published",
+        "data": {
+          "title": "Visit",
+          "search_title": "Visit Dowth Passage Tomb | Access, Directions and Visitor Guide",
+          "search_description": "Plan an exterior visit to Dowth passage tomb in County Meath. Find directions, advice for visiting respectfully, and links to official Brú na Bóinne tours.",
+          "content": [
+            {
+              "_type": "marketing_hero",
+              "_version": 1,
+              "_key": "hero",
+              "headline": "Visit Dowth",
+              "subheadline": "Walk around the mound and look out across the Boyne Valley. The chambers are closed to the public.",
+              "eyebrow": "Visitor guide",
+              "image": {
+                "src": "/images/dowth-mound.webp",
+                "alt": "Dowth’s grass-covered mound seen from the neighbouring field",
+                "width": 1200,
+                "height": 900,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "Dowth mound · Malcolm Manners",
+              "primary_cta_label": "Directions",
+              "primary_cta_url": "#getting-there",
+              "secondary_cta_label": "Official visitor information",
+              "secondary_cta_url": "https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "disclaimer",
+              "headline": "Before you go",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "disclaimer-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "disclaimer-0-span",
+                      "text": "Dowth.ie is an independent guide. Check Heritage Ireland for the latest access information before travelling and follow any signs or restrictions at the monument.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "disclaimer-1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "disclaimer-1-span",
+                      "text": "Heritage Ireland · Brú na Bóinne Visitor Centre",
+                      "marks": [
+                        "disclaimer-1-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "disclaimer-1-link",
+                      "href": "https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/"
+                    }
+                  ]
+                }
+              ],
+              "anchor_id": "disclaimer"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "info",
+              "headline": "Visiting Dowth",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "info-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "info-0-span",
+                      "text": "You can reach Dowth’s exterior directly from the north side of the Boyne. Access is separate from the guided tours of Newgrange and Knowth. Dowth’s tomb chambers and passages are closed to visitors.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "info"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "etiquette",
+              "headline": "Look after the monument",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "etiquette-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "etiquette-0-span",
+                      "text": "Stay within the signed public access area and keep off the mound and stones.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": [],
+                  "listItem": "bullet",
+                  "level": 1
+                },
+                {
+                  "_type": "block",
+                  "_key": "etiquette-1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "etiquette-1-span",
+                      "text": "Keep gates and farm entrances clear and respect neighbouring private land.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": [],
+                  "listItem": "bullet",
+                  "level": 1
+                },
+                {
+                  "_type": "block",
+                  "_key": "etiquette-2",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "etiquette-2-span",
+                      "text": "Take litter away with you and follow signs about dogs or photography.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": [],
+                  "listItem": "bullet",
+                  "level": 1
+                },
+                {
+                  "_type": "block",
+                  "_key": "etiquette-3",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "etiquette-3-span",
+                      "text": "Expect uneven grass and softer ground after rain.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": [],
+                  "listItem": "bullet",
+                  "level": 1
+                }
+              ],
+              "anchor_id": "etiquette"
+            },
+            {
+              "_type": "marketing_split",
+              "_version": 1,
+              "_key": "getting-there",
+              "headline": "Getting there",
+              "body": "Dowth is in County Meath, west of Drogheda. Heritage Ireland directs visitors to the exterior via the N51. Check the route to Dowth itself if you are driving. The visitor centre and the entrances for Newgrange and Knowth are separate.\n\nIf travelling by bus or train, plan your onward journey from Drogheda. Allow time for rural roads if walking or cycling.",
+              "anchor_id": "getting-there",
+              "image": {
+                "src": "/images/river-boyne.webp",
+                "alt": "The River Boyne flowing between wooded banks near Dowth",
+                "width": 960,
+                "height": 638,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_caption": "River Boyne · N Chadwick",
+              "image_first": false,
+              "cta_label": "View Dowth on OpenStreetMap",
+              "cta_url": "https://www.openstreetmap.org/?mlat=53.70292&mlon=-6.44917#map=17/53.70292/-6.44917"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "nearby",
+              "headline": "Nearby places",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "nearby-0",
+                  "style": "h3",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "nearby-0-span",
+                      "text": "Brú na Bóinne Visitor Centre",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "nearby-1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "nearby-1-span",
+                      "text": "The official centre near Donore has exhibitions and is the starting point for guided tours of Newgrange and Knowth.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "nearby-2",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "nearby-2-span",
+                      "text": "Official tour information and booking",
+                      "marks": [
+                        "nearby-2-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "nearby-2-link",
+                      "href": "https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/"
+                    }
+                  ]
+                },
+                {
+                  "_type": "block",
+                  "_key": "nearby-3",
+                  "style": "h3",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "nearby-3-span",
+                      "text": "Drogheda and Oldbridge",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "nearby-4",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "nearby-4-span",
+                      "text": "Drogheda is the nearest large town. Downstream at Oldbridge, the Battle of the Boyne visitor site has an exhibition and walks.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "nearby"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "when",
+              "headline": "When to visit",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "when-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "when-0-span",
+                      "text": "The valley is open to weather. Avoid poor conditions, wear suitable footwear and allow time to explore in daylight. The low winter sun can bring out the contours of the mound. The solstice chamber remains closed to visitors.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "when"
+            }
+          ]
+        }
+      },
+      {
+        "id": "about",
+        "slug": "about",
+        "status": "published",
+        "data": {
+          "title": "About",
+          "search_title": "About Dowth.ie | Independent Heritage Guide",
+          "search_description": "Learn about Dowth.ie, an independent guide to Dowth passage tomb and Brú na Bóinne. Send feedback, corrections or photography enquiries.",
+          "content": [
+            {
+              "_type": "marketing_hero",
+              "_version": 1,
+              "_key": "hero",
+              "headline": "About Dowth.ie",
+              "subheadline": "An independent guide to Dowth and the landscape that surrounds it.",
+              "eyebrow": "About"
+            },
+            {
+              "_type": "marketing_split",
+              "_version": 1,
+              "_key": "purpose",
+              "headline": "A closer look at Dowth",
+              "body": "Newgrange and Knowth are widely known. This site gives Dowth its own space, with a guide to the passage tomb, the country around it and practical information for people visiting the exterior.",
+              "anchor_id": "purpose",
+              "image": {
+                "src": "/images/dowth-engraving.webp",
+                "alt": "Historical engraving of the Dowth mound viewed from the south",
+                "width": 960,
+                "height": 692,
+                "provider": "external",
+                "id": "",
+                "mimeType": "image/webp"
+              },
+              "image_first": false
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "ethos",
+              "headline": "How we write about Dowth",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "ethos-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "ethos-0-span",
+                      "text": "The guide draws on archaeology, official visitor sources and the history of the Boyne Valley. Where evidence leaves a question open, we say so. We link to original sources and credit the images on the site.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                }
+              ],
+              "anchor_id": "ethos"
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "disclaimer",
+              "headline": "Independent heritage guide",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "disclaimer-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "disclaimer-0-span",
+                      "text": "Dowth.ie is independent of the Office of Public Works, Heritage Ireland and the Brú na Bóinne Visitor Centre. Heritage Ireland is the source for official information on tours and current access.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "disclaimer-1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "disclaimer-1-span",
+                      "text": "Official visitor information",
+                      "marks": [
+                        "disclaimer-1-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "disclaimer-1-link",
+                      "href": "https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/"
+                    }
+                  ]
+                }
+              ],
+              "anchor_id": "disclaimer"
+            },
+            {
+              "_type": "dowth_enquiry",
+              "_version": 1,
+              "_key": "enquiry",
+              "anchor_id": "contact",
+              "headline": "Get in touch",
+              "intro": "Send a correction, an image enquiry or a question about this website. For site access or tours, contact the Brú na Bóinne Visitor Centre."
+            },
+            {
+              "_type": "marketing_text",
+              "_version": 1,
+              "_key": "acknowledgements",
+              "headline": "Acknowledgements",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "acknowledgements-0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "acknowledgements-0-span",
+                      "text": "Thanks to the archaeologists, photographers and local communities whose work records and helps protect this landscape.",
+                      "marks": []
+                    }
+                  ],
+                  "markDefs": []
+                },
+                {
+                  "_type": "block",
+                  "_key": "acknowledgements-1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "acknowledgements-1-span",
+                      "text": "Photography credits",
+                      "marks": [
+                        "acknowledgements-1-link"
+                      ]
+                    }
+                  ],
+                  "markDefs": [
+                    {
+                      "_type": "link",
+                      "_key": "acknowledgements-1-link",
+                      "href": "/gallery/#credits"
+                    }
+                  ]
+                }
+              ],
+              "anchor_id": "acknowledgements"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "defaultLocale": "en-IE",
+  "redirects": [
+    {
+      "source": "/sitemap-index.xml",
+      "destination": "/sitemap.xml",
+      "type": 301
+    },
+    {
+      "source": "/sitemap-0.xml",
+      "destination": "/sitemap-pages.xml",
+      "type": 301
+    }
+  ]
+}

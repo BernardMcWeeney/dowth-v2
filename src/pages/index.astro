@@ -1,0 +1,62 @@
+---
+import { getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import PageView from "../components/PageView.astro";
+import { heroSeoDefaults } from "../utils/page";
+import { publicOrigin, resolveSiteIdentity } from "../utils/site";
+
+const [{ entry: page, cacheHint }, settings] = await Promise.all([
+	getEmDashEntry("homepage", "home"),
+	getSiteSettings(),
+]);
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { siteTitle, siteTagline } = resolveSiteIdentity(settings);
+const origin = publicOrigin(Astro.url);
+const defaults = heroSeoDefaults(page?.data.content, origin);
+const seo = page
+	? getSeoMeta(page, {
+			siteUrl: origin,
+			path: "/",
+			defaultTitle: page.data.search_title ?? undefined,
+			defaultDescription: page.data.search_description || defaults.defaultDescription,
+			defaultOgImage: `${origin}/images/og-image.jpg`,
+		})
+	: null;
+const seoTitle = seo?.title;
+---
+
+<Base
+	home
+	title={seoTitle}
+	pageTitle={seoTitle}
+	description={seo?.description}
+	image={seo?.ogImage}
+	canonical={seo?.canonical}
+	robots={seo?.robots}
+	content={page ? { collection: "homepage", id: page.data.id, slug: page.id } : undefined}
+>
+	{
+		page ? (
+			<PageView page={page} heading={siteTitle} />
+		) : (
+			<section class="container empty-state">
+				<h1 class="display empty-state__title">{siteTitle}</h1>
+				{siteTagline && <p class="lead">{siteTagline}</p>}
+				{Astro.locals.user && (
+					<>
+						<p class="lead">
+							Create or publish the Homepage entry with the slug “home” to show it here.
+						</p>
+						<div class="actions">
+							<a href="/_emdash/admin/content/homepage/new" class="btn btn-lg">
+								Create page
+							</a>
+						</div>
+					</>
+				)}
+			</section>
+		)
+	}
+</Base>

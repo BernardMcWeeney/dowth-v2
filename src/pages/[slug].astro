@@ -1,0 +1,41 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import Base from "../layouts/Base.astro";
+import PageView from "../components/PageView.astro";
+import { heroSeoDefaults } from "../utils/page";
+import { publicOrigin } from "../utils/site";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
+if (!page) return Astro.rewrite("/404");
+
+if (!Astro.url.pathname.endsWith("/")) {
+	return Astro.redirect(`${Astro.url.pathname}/${Astro.url.search}`, 301);
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const origin = publicOrigin(Astro.url);
+const defaults = heroSeoDefaults(page.data.content, origin);
+const seo = getSeoMeta(page, {
+	siteUrl: origin,
+	path: `/${page.id}/`,
+	defaultTitle: page.data.search_title ?? undefined,
+	defaultDescription: page.data.search_description || defaults.defaultDescription,
+	defaultOgImage: defaults.defaultOgImage ?? `${origin}/images/og-image.jpg`,
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={page.data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "pages", id: page.data.id, slug: page.id }}
+>
+	<PageView page={page} />
+</Base>

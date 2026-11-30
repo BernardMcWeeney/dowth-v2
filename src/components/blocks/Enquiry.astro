@@ -1,0 +1,50 @@
+---
+import type { BlockComponentProps } from 'emdash/ui';
+import type { PageContentBlock } from '../../../emdash-env';
+import { SITE_EMAIL } from '../../utils/site';
+
+type Props = BlockComponentProps<Extract<PageContentBlock, { _type: 'dowth_enquiry' }>>;
+const { headline, intro, anchor_id } = Astro.props.value;
+const status = Astro.url.searchParams.get('message');
+const messages = {
+  sent: 'Thank you. Your message has been sent.',
+  invalid: 'Please check that you have entered a name, email address and message.',
+  retry: 'Your message could not be sent. Please try again shortly or email us directly.',
+  limited: 'Too many messages have been submitted. Please wait a moment and try again.',
+};
+const notice = status && Object.hasOwn(messages, status) ? messages[status as keyof typeof messages] : undefined;
+const headingId = `enquiry-${Astro.props.blockKey}`;
+---
+
+<section id={anchor_id || undefined} class="enquiry" aria-labelledby={headingId}>
+  <div class="container enquiry__inner">
+    <div>
+      <h2 class="section-headline" id={headingId}>{headline}</h2>
+      {intro && <p class="lead">{intro}</p>}
+      <a class="text-link" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+    </div>
+    <form method="post" action="/api/enquiry/">
+      {notice && <p class:list={['notice', { 'notice--error': status !== 'sent' }]} role={status === 'sent' ? 'status' : 'alert'}>{notice}</p>}
+      <label>Name <input name="name" autocomplete="name" required maxlength="100" /></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+      <label>Message <textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+      <div hidden><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="enquiry__privacy">We use the details you provide to respond to your message.</p>
+      <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .enquiry { background: var(--color-sunken); padding-block: var(--section-space); }
+  .enquiry__inner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(1.75rem, 6vw, 6rem); }
+  .enquiry .text-link { margin-top: .8rem; }
+  form { display: grid; gap: .85rem; justify-items: start; }
+  label { width: 100%; display: grid; gap: .3rem; font-size: .875rem; font-weight: 650; }
+  input, textarea { width: 100%; padding: .6rem .75rem; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius); color: var(--color-text); font-weight: 400; }
+  textarea { resize: vertical; }
+  .enquiry__privacy { color: var(--color-text-secondary); font-size: .8rem; }
+  .notice { width: 100%; padding: .65rem .85rem; background: #e2e9da; }
+  .notice--error { background: #f6e4d8; }
+  @media (max-width: 720px) { .enquiry__inner { grid-template-columns: 1fr; } }
+</style>

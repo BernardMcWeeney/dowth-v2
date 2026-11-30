@@ -1,0 +1,38 @@
+---
+import { Blocks, defineBlockComponents } from "emdash/ui";
+import type { PageContentBlock } from "../../emdash-env";
+import CTA from "./blocks/CTA.astro";
+import Contact from "./blocks/Contact.astro";
+import FAQ from "./blocks/FAQ.astro";
+import Hero from "./blocks/Hero.astro";
+import Split from "./blocks/Split.astro";
+import Stats from "./blocks/Stats.astro";
+import Text from "./blocks/Text.astro";
+
+import Explore from "./blocks/Explore.astro";
+import Timeline from "./blocks/Timeline.astro";
+import Gallery from "./blocks/Gallery.astro";
+import Enquiry from "./blocks/Enquiry.astro";
+
+interface Props {
+	value?: PageContentBlock[] | null;
+}
+
+const { value } = Astro.props;
+
+const marketingComponents = defineBlockComponents<PageContentBlock>({
+	marketing_hero: Hero,
+	marketing_faq: FAQ,
+	marketing_split: Split,
+	marketing_stats: Stats,
+	marketing_cta: CTA,
+	marketing_contact: Contact,
+	marketing_text: Text,
+	dowth_explore: Explore,
+	dowth_timeline: Timeline,
+	dowth_gallery: Gallery,
+	dowth_enquiry: Enquiry,
+});
+---
+
+<Blocks {value} components={marketingComponents} />

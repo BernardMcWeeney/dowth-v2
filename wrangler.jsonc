@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dowth-v2",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-11-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "dowth-v2" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "dowth-v2-media" }],
+  "durable_objects": {
+    "bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }]
+  },
+  "exports": {
+    "EmDashRoom": { "type": "durable-object", "storage": "sqlite" }
+  },
+  "vars": { "ENQUIRY_TO": "hello@dowth.ie" },
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["cms@notify.dowth.ie"] }],
+  "ratelimits": [{ "name": "ENQUIRY_RATE_LIMIT", "namespace_id": "205915", "simple": { "limit": 5, "period": 60 } }],
+  "triggers": { "crons": ["* * * * *"] }
+}

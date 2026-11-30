@@ -1,0 +1,128 @@
+---
+import { Font } from 'astro:assets';
+import { getMenu, getSiteSettings, sanitizeHref } from 'emdash';
+import { createPublicPageContext } from 'emdash/page';
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from 'emdash/ui';
+import { resolveSiteIdentity, publicOrigin, SITE_EMAIL } from '../utils/site';
+import '../styles/tokens.css';
+import '../styles/theme.css';
+
+interface Props {
+  title?: string;
+  pageTitle?: string;
+  description?: string | null;
+  image?: string | null;
+  canonical?: string | null;
+  robots?: string | null;
+  content?: { collection: string; id: string; slug?: string | null };
+  home?: boolean;
+}
+
+const { title, pageTitle, description, image, canonical, robots, content, home } = Astro.props;
+const [settings, menu] = await Promise.all([getSiteSettings(), getMenu('primary')]);
+const { siteTitle, siteTagline, siteLogo, titleSeparator } = resolveSiteIdentity(settings);
+const fullTitle = title && !title.includes(siteTitle) ? `${title} ${titleSeparator} ${siteTitle}` : title ?? siteTitle;
+const links = (menu?.items ?? []).map((item) => ({ ...item, href: sanitizeHref(item.url) }));
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const active = (href: string) => href.startsWith('/') && href.replace(/\/$/, '') === currentPath ? 'page' : undefined;
+const origin = publicOrigin(Astro.url);
+const pageCtx = createPublicPageContext({
+  Astro,
+  kind: content ? 'content' : 'custom',
+  pageType: 'website',
+  title: fullTitle,
+  pageTitle: pageTitle ?? title ?? siteTitle,
+  description: description || siteTagline || undefined,
+  canonical: canonical ?? new URL(Astro.url.pathname, origin).href,
+  image,
+  content,
+  seo: { ogImage: image, robots },
+  siteName: siteTitle,
+  siteUrl: origin,
+});
+const monument = home && {
+  '@context': 'https://schema.org',
+  '@type': 'LandmarksOrHistoricalBuildings',
+  '@id': `${origin}/#dowth`,
+  name: 'Dowth Passage Tomb',
+  alternateName: 'Dubhadh',
+  url: `${origin}/`,
+  image: image ?? undefined,
+  containedInPlace: {
+    '@type': 'Place',
+    name: 'Brú na Bóinne',
+    sameAs: 'https://whc.unesco.org/en/list/659/',
+  },
+  address: { '@type': 'PostalAddress', addressRegion: 'County Meath', addressCountry: 'IE' },
+};
+---
+
+<!doctype html>
+<html lang="en-IE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:locale" content="en_IE" />
+    <meta name="theme-color" content="#242820" />
+    <title>{fullTitle}</title>
+    <EmDashHead page={pageCtx} />
+    <Font cssVariable="--font-body" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-display" preload={[{ subset: 'latin', style: 'normal' }]} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    {monument && <script type="application/ld+json" set:html={JSON.stringify(monument).replace(/</g, '\\u003c')} />}
+  </head>
+  <body class:list={[{ 'is-home': home }]}>
+    <EmDashBodyStart page={pageCtx} />
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="wordmark" aria-label={`${siteTitle} home`}>
+          {siteLogo ? <img src={siteLogo.url} alt={siteLogo.alt || siteTitle} width={siteLogo.width} height={siteLogo.height} /> : <><span class="brand-mark" aria-hidden="true"></span>{siteTitle}</>}
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          {links.map(({ label, href }) => <a {href} aria-current={active(href)}>{label}</a>)}
+        </nav>
+        <details class="mobile-nav">
+          <summary>Menu<span aria-hidden="true"></span></summary>
+          <nav aria-label="Main navigation">
+            {links.map(({ label, href }) => <a {href} aria-current={active(href)}>{label}</a>)}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-main">
+          <div>
+            <a href="/" class="wordmark"><span class="brand-mark" aria-hidden="true"></span>{siteTitle}</a>
+            {siteTagline && <p>{siteTagline}</p>}
+          </div>
+          <nav aria-label="Footer navigation">
+            {links.map(({ label, href }) => <a {href}>{label}</a>)}
+            <a href="/about/#contact">Contact</a>
+          </nav>
+          <div>
+            <p>Dowth is a protected national monument in the Brú na Bóinne UNESCO World Heritage Site. This is an independent heritage site.</p>
+            <a class="footer-email" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+          </div>
+        </div>
+        <div class="footer-bottom"><small>© {new Date().getFullYear()} {siteTitle}</small><a href="/gallery/#credits">Image credits</a></div>
+      </div>
+    </footer>
+    <EmDashBodyEnd page={pageCtx} />
+  </body>
+</html>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  menu?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
+  });
+</script>

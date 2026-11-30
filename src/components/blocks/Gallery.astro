@@ -1,0 +1,92 @@
+---
+import { sanitizeHref } from 'emdash';
+import { Image, type BlockComponentProps } from 'emdash/ui';
+import type { PageContentBlock } from '../../../emdash-env';
+import { imageHref } from '../../utils/page';
+
+type Props = BlockComponentProps<Extract<PageContentBlock, { _type: 'dowth_gallery' }>>;
+const { headline, images, anchor_id } = Astro.props.value;
+---
+
+<section class="section container" id={anchor_id || undefined}>
+  {headline && <h2 class="section-headline section-header">{headline}</h2>}
+  <dowth-gallery>
+    <div class="gallery-grid">
+      {images?.filter(({ image }) => image).map(({ image, caption, credit, credit_url }) => (
+        <figure>
+          <a href={imageHref(image)} class="gallery-frame" data-gallery-image data-caption={caption}>
+            <Image image={image} sizes="(max-width: 580px) 90vw, (max-width: 900px) 46vw, 33vw" />
+          </a>
+          <figcaption>
+            <span>{caption}</span>
+            {credit && <small>{credit_url ? <a href={sanitizeHref(credit_url)}>{credit}</a> : credit}</small>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <dialog aria-label="Gallery image">
+      <div class="gallery-dialog__controls">
+        <button type="button" data-prev aria-label="Previous image">←</button>
+        <button type="button" data-next aria-label="Next image">→</button>
+        <form method="dialog"><button type="submit" aria-label="Close image" autofocus>×</button></form>
+      </div>
+      <img alt="" />
+      <p aria-live="polite"></p>
+    </dialog>
+  </dowth-gallery>
+</section>
+
+<script>
+  class DowthGallery extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog');
+      const photo = dialog?.querySelector('img');
+      const caption = dialog?.querySelector('p');
+      const links = Array.from(this.querySelectorAll<HTMLAnchorElement>('[data-gallery-image]'));
+      if (!dialog || !photo || !caption || links.length === 0) return;
+      let active = 0;
+      let opener: HTMLAnchorElement | undefined;
+
+      const show = (index: number) => {
+        active = (index + links.length) % links.length;
+        const link = links[active];
+        photo.src = link.href;
+        photo.alt = link.querySelector('img')?.alt ?? '';
+        caption.textContent = link.dataset.caption ?? '';
+      };
+
+      links.forEach((link, index) => link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        show(index);
+        dialog.showModal();
+      }));
+      dialog.querySelector('[data-prev]')?.addEventListener('click', () => show(active - 1));
+      dialog.querySelector('[data-next]')?.addEventListener('click', () => show(active + 1));
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') show(active - 1);
+        if (event.key === 'ArrowRight') show(active + 1);
+      });
+      dialog.addEventListener('close', () => opener?.focus());
+    }
+  }
+  if (!customElements.get('dowth-gallery')) customElements.define('dowth-gallery', DowthGallery);
+</script>
+
+<style>
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1rem, 3vw, 2.5rem); }
+  .gallery-frame { display: block; aspect-ratio: 1.4; overflow: hidden; background: var(--color-sunken); border-radius: var(--radius); }
+  .gallery-frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .gallery-frame:hover :global(img) { transform: scale(1.04); }
+  figcaption { display: grid; gap: .2rem; margin-top: .6rem; }
+  figcaption small { color: var(--color-muted); font-size: .75rem; }
+  dialog { width: min(950px, calc(100% - 2rem)); border: 0; border-radius: var(--radius); padding: .8rem 1rem 1rem; background: var(--color-night); color: var(--color-on-night); }
+  dialog::backdrop { background: #151911dd; }
+  .gallery-dialog__controls { display: flex; gap: .55rem; justify-content: end; margin-bottom: .65rem; }
+  .gallery-dialog__controls button { color: inherit; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #a59d85; border-radius: var(--radius); background: transparent; cursor: pointer; }
+  dialog img { max-height: 68svh; width: 100%; object-fit: contain; }
+  dialog p { margin-top: .6rem; text-align: center; }
+  @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 580px) { .gallery-grid { grid-template-columns: 1fr; } }
+</style>

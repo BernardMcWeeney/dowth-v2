@@ -1,0 +1,18 @@
+---
+import type { BlockComponentProps } from 'emdash/ui';
+import type { PageContentBlock } from '../../../emdash-env';
+
+type Props = BlockComponentProps<Extract<PageContentBlock, { _type: 'marketing_stats' }>>;
+const { value } = Astro.props;
+const { anchor_id, headline, subheadline, stats } = value;
+---
+
+<section class="fact-band" id={anchor_id || undefined} aria-label={headline || 'Dowth at a glance'}>
+  <div class="container">
+    {headline && <h2 class="section-headline">{headline}</h2>}
+    {subheadline && <p class="lead">{subheadline}</p>}
+    <dl class="fact-band__list">
+      {stats?.map(({ label, value }) => <div class="fact-band__item"><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+  </div>
+</section>

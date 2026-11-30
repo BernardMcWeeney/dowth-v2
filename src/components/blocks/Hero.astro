@@ -1,0 +1,31 @@
+---
+import { sanitizeHref } from 'emdash';
+import { Image, type BlockComponentProps } from 'emdash/ui';
+import type { PageContentBlock } from '../../../emdash-env';
+
+type Props = BlockComponentProps<Extract<PageContentBlock, { _type: 'marketing_hero' }>>;
+const { value, index } = Astro.props;
+const { headline, subheadline, eyebrow, eyebrow_url, image, image_caption, anchor_id, centered } = value;
+const home = Astro.url.pathname === '/';
+const links = [
+  { label: value.primary_cta_label, href: value.primary_cta_url },
+  { label: value.secondary_cta_label, href: value.secondary_cta_url },
+].filter(({ label, href }) => label && href);
+const srcset = image?.src === '/images/dowth-from-above.webp'
+  ? '/images/dowth-from-above-640.webp 640w, /images/dowth-from-above-960.webp 960w, /images/dowth-from-above.webp 1920w'
+  : undefined;
+const Heading = index === 0 ? 'h1' : 'h2';
+---
+
+<section id={anchor_id || undefined} class:list={['heritage-hero', { 'heritage-hero--home': home, 'heritage-hero--photo': image, 'heritage-hero--center': centered }]}>
+  {image && <div class="heritage-hero__photo"><Image image={image} sizes="100vw" {...(srcset ? { srcset } : {})} priority={index === 0} /></div>}
+  <div class="container heritage-hero__body">
+    {eyebrow && <p class="eyebrow hero-eyebrow">{eyebrow_url ? <a href={sanitizeHref(eyebrow_url)}>{eyebrow}</a> : eyebrow}</p>}
+    <Heading class="heritage-hero__title">{headline}</Heading>
+    {subheadline && <p class="heritage-hero__description">{subheadline}</p>}
+    {links.length > 0 && <div class="actions">
+      {links.map(({ label, href }, i) => <a class:list={['btn', { 'btn-secondary': i > 0 }]} href={sanitizeHref(href!)}>{label}<span class="arrow" aria-hidden="true">→</span></a>)}
+    </div>}
+  </div>
+  {image && image_caption && <div class="container heritage-hero__caption"><span>{image_caption}</span></div>}
+</section>
