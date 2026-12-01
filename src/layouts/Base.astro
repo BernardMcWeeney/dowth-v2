@@ -107,7 +107,13 @@ const monument = home && {
             <a class="footer-email" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
           </div>
         </div>
-        <div class="footer-bottom"><small>© {new Date().getFullYear()} {siteTitle}</small><a href="/gallery/#credits">Image credits</a></div>
+        <div class="footer-bottom">
+          <small>© {new Date().getFullYear()} {siteTitle}</small>
+          <a href="/gallery/#credits">Image credits</a>
+          <p class="footer-credit">
+            Designed by <a href="https://greenberry.ie" target="_blank" rel="noopener">Greenberry</a>
+          </p>
+        </div>
       </div>
     </footer>
     <EmDashBodyEnd page={pageCtx} />

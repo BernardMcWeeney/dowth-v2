@@ -131,7 +131,10 @@ button, input, textarea { font: inherit; }
 .footer-main nav a, .footer-email, .footer-bottom a { font-size: .82rem; text-decoration: none; }
 .footer-main a:hover, .footer-bottom a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-email { display: inline-block; margin-top: .75rem; color: var(--gold); }
-.footer-bottom { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-top: 1px solid #55594a; color: var(--color-on-night-muted); }
+.footer-bottom { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; padding-block: 1rem; border-top: 1px solid #55594a; color: var(--color-on-night-muted); }
+.footer-credit { color: rgb(255 255 255 / 40%); font-size: var(--font-size-sm); }
+.footer-credit a { font-size: inherit; transition: color var(--transition-fast); }
+.footer-credit a:is(:hover, :focus-visible) { color: #fff; }
 
 @media (max-width: 720px) {
   .desktop-nav { display: none; }
